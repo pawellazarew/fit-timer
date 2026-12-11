@@ -1,0 +1,19 @@
+name: FitTimer
+options:
+  deploymentTarget:
+    iOS: "26.0"
+targets:
+  FitTimer:
+    type: application
+    platform: iOS
+    sources:
+      - FitTimer
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.pawellazarew.fittimer
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: FitTimer
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
