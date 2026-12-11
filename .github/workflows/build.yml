@@ -27,7 +27,15 @@ jobs:
     runs-on: macos-26-intel
     steps:
       - uses: actions/checkout@v7.0.1
-      - run: brew install xcodegen
+      - name: Install XcodeGen
+        run: |
+          archive="$RUNNER_TEMP/xcodegen.zip"
+          curl --fail --location --retry 3 --silent --show-error \
+            https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip \
+            --output "$archive"
+          printf '%s  %s\n' '85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b' "$archive" | shasum -a 256 -c -
+          ditto -x -k "$archive" "$RUNNER_TEMP"
+          printf '%s\n' "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
       - run: xcodegen generate
         working-directory: ios
       - run: xcodebuild -project FitTimer.xcodeproj -scheme FitTimer -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO build
